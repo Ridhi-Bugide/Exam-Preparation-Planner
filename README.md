@@ -59,20 +59,10 @@ The main objective of this project is to provide students with a simple and cent
 5. The dashboard automatically updates the countdown timers, task statistics, and preparation progress.
 6. Users can delete subjects, examinations, and tasks whenever necessary.
 
-
-## Current Limitations
-
-- User accounts and application data are stored in JavaScript variables.
-- Data is not permanently saved and will be cleared when the page is refreshed.
-- The application currently does not use a backend or database.
-- Authentication is implemented on the client side and is intended for demonstration purposes.
-
 ## Future Enhancements
 
 - Integrate a backend and database for permanent data storage.
 - Implement secure user authentication.
 - Add browser-based notifications and exam reminders.
-- Introduce weekly and monthly study schedules.
 - Add subject-wise performance analytics.
 - Include study session timers and daily study goals.
-- Provide options to edit existing subjects, examinations, and tasks.
