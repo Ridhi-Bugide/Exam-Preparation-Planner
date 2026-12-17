@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Preparation Planner</title>
+  <link rel="stylesheet" href="exampp-style.css">
+</head>
+<body>
+
+  <!-- Login / Register page -->
+  <section id="loginPage" class="card auth">
+    <h1>Exam Preparation Planner</h1>
+    <p>Login or create a new account.</p>
+
+    <form id="loginForm" onsubmit="login(event)">
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button type="submit">Login</button>
+      <button type="button" class="secondary" onclick="register()">Register</button>
+    </form>
+
+    <p id="message" class="message"></p>
+  </section>
+
+  <!-- Main page -->
+  <div id="appPage" hidden>
+    <header>
+      <h1>Exam Preparation Planner</h1>
+      <div>
+        <span id="welcome"></span>
+        <button class="secondary" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Summary -->
+      <section class="card full">
+        <div class="stats">
+          <div><strong id="statSubjects">0</strong>Subjects</div>
+          <div><strong id="statExams">0</strong>Upcoming exams</div>
+          <div><strong id="statTasks">0/0</strong>Tasks done</div>
+          <div><strong id="statProgress">0%</strong>Overall progress</div>
+        </div>
+        <progress id="overallBar" value="0" max="100"></progress>
+      </section>
+
+      <!-- Subjects -->
+      <section class="card">
+        <h2>Subjects</h2>
+        <form id="subjectForm" onsubmit="addSubject(event)">
+          <input type="text" id="subjectName" placeholder="Subject name" required>
+          <button type="submit">Add Subject</button>
+        </form>
+        <ul id="subjectList"></ul>
+      </section>
+
+      <!-- Exams -->
+      <section class="card">
+        <h2>Exam Schedule</h2>
+        <form id="examForm" onsubmit="addExam(event)">
+          <select id="examSubject" required></select>
+          <input type="text" id="examTitle" placeholder="Exam title (e.g. Mid Term)" required>
+          <input type="datetime-local" id="examDate" required>
+          <button type="submit">Add Exam</button>
+        </form>
+        <ul id="examList"></ul>
+      </section>
+
+      <!-- Tasks -->
+      <section class="card full">
+        <h2>Study Tasks</h2>
+        <form id="taskForm" onsubmit="addTask(event)">
+          <select id="taskSubject" required></select>
+          <input type="text" id="taskText" placeholder="Task (e.g. Revise Unit 1)" required>
+          <button type="submit">Add Task</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="exampp-script.js"></script>
+</body>
+</html>

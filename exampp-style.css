@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f4f9;
+  color: #222;
+}
+
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; margin-bottom: 12px; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  background: #3949ab;
+  color: white;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+}
+
+.full { grid-column: 1 / -1; }
+
+.auth {
+  max-width: 340px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.auth p { margin: 10px 0; }
+.message { color: #c62828; }
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #3949ab;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e8eaf6;
+  color: #283593;
+}
+
+button.delete {
+  background: #ffebee;
+  color: #c62828;
+  padding: 5px 10px;
+}
+
+ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.info small {
+  display: block;
+  color: #666;
+}
+
+.countdown {
+  display: block;
+  font-weight: bold;
+  color: #3949ab;
+}
+
+.urgent { color: #e65100; }
+.over { color: #888; }
+
+li.done .info {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #3949ab;
+}
+
+progress {
+  width: 100%;
+  height: 10px;
+}
+
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
